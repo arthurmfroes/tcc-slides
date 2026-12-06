@@ -24,7 +24,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: npm run build -- --outDir dist/andamento
+      - run: npm ci
+        working-directory: final
+      - run: npm run build -- --outDir ../dist/final
+        working-directory: final
+      - run: cp landing.html dist/index.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true
