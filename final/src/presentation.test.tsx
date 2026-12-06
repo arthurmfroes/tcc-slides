@@ -8,16 +8,16 @@ import { slides } from "./slides";
 import { correspondenceData } from "./slides/Slide19FieldCorrespondence";
 
 describe("registro dos slides", () => {
-  it("mantém 44 componentes únicos e ordenados", () => {
-    expect(slides).toHaveLength(44);
-    expect(slides.map((slide) => slide.number)).toEqual(Array.from({ length: 44 }, (_, index) => index + 1));
-    expect(new Set(slides.map((slide) => slide.component)).size).toBe(44);
+  it("mantém 13 componentes únicos e ordenados", () => {
+    expect(slides).toHaveLength(13);
+    expect(slides.map((slide) => slide.number)).toEqual(Array.from({ length: 13 }, (_, index) => index + 1));
+    expect(new Set(slides.map((slide) => slide.component)).size).toBe(13);
   });
 
   it("preserva os títulos inicial e final", () => {
     expect(slides[0].title).toContain("Sistema rastreável");
-    expect(slides.at(-1)?.title).toBe("Obrigado");
-    expect(slides.some((s) => s.title === "Teste com pesquisadores do LAMIC")).toBe(true);
+    expect(slides.at(-1)?.title).toBe("Soluções existentes");
+    expect(slides.every((s) => s.number <= 13)).toBe(true);
     expect(slides.some((s) => s.title.includes("preliminar"))).toBe(false);
   });
 });
@@ -25,7 +25,7 @@ describe("registro dos slides", () => {
 describe("navegação", () => {
   it("interpreta, limita e gera hashes", () => {
     expect(parseSlideHash("#/slide/6")).toBe(6);
-    expect(parseSlideHash("#/slide/999")).toBe(44);
+    expect(parseSlideHash("#/slide/999")).toBe(13);
     expect(parseSlideHash("#qualquer-coisa")).toBe(1);
     expect(slideHash(19)).toBe("#/slide/19");
     expect(clampSlide(0)).toBe(1);

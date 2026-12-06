@@ -1,4 +1,4 @@
-export const TOTAL_SLIDES = 44;
+export const TOTAL_SLIDES = 13;
 
 export function clampSlide(value: number, total = TOTAL_SLIDES): number {
   return Math.min(total, Math.max(1, value));
