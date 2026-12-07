@@ -1,3 +1,4 @@
+import { m } from "motion/react";
 import { Header, Slide, Text } from "../components/SlidePrimitives";
 import type { SlideProps } from "../types";
 
@@ -14,9 +15,9 @@ export const correspondenceData = [
   ["Máximo", 209],
 ] as const;
 
-export function Slide19FieldCorrespondence(_: SlideProps) {
+export function Slide19FieldCorrespondence({reducedMotion}: SlideProps) {
   const barStart = 190;
-  const barWidth = 840;
+  const barWidth = 760;
   return (
     <Slide>
       <Header title="Correspondência por campo" number={29} section="Resultados" />
@@ -27,8 +28,8 @@ export function Slide19FieldCorrespondence(_: SlideProps) {
           return <g key={label}>
             <text x="170" y={y + 21} fontSize="15" textAnchor="end">{label}</text>
             <rect x={barStart} y={y} width={barWidth} height="26" rx="4" fill="#eaf1fa" />
-            <rect x={barStart} y={y} width={width} height="26" rx="4" fill="#174a8b" />
-            <text className="value" x={barStart + width + 10} y={y + 20} fontSize="14">{value}</text>
+            <m.rect x={barStart} y={y} initial={{width:reducedMotion?width:0}} animate={{width}} transition={{duration:1.3,delay:index*.055,ease:[.22,1,.36,1]}} height="26" rx="4" fill="#174a8b" />
+            <text className="value" x={barStart + barWidth + 16} y={y + 20} fontSize="14">{(value/226*100).toFixed(1).replace(".",",")}% · {value}</text>
           </g>;
         })}
       </svg>

@@ -1,15 +1,13 @@
-import { Figure, Header, Slide, Text } from "../components/SlidePrimitives";
+import { Header, Slide, Text } from "../components/SlidePrimitives";
 import type { SlideProps } from "../types";
-
-export function Slide16Interface(_: SlideProps) {
-  return (
-    <Slide>
-      <Header title="A interface apoia acompanhamento e conferência" number={26} section="Aplicação" />
-      <Figure src="./assets/interface-resultado.png" alt="Tela de resultados do pipeline" style={{ left: 70, top: 145, width: 560, height: 410 }} rounded />
-      <Figure src="./assets/interface-conferencia.png" alt="Tela de conferência entre pipeline e planilha" style={{ left: 650, top: 145, width: 560, height: 410 }} rounded />
-      <Text style={{ left: 210, top: 570, width: 280, height: 30, fontSize: 21, fontWeight: 700, color: "var(--blue)", textAlign: "center" }}>Resultado</Text>
-      <Text style={{ left: 790, top: 570, width: 280, height: 30, fontSize: 21, fontWeight: 700, color: "var(--blue)", textAlign: "center" }}>Conferência</Text>
-      <Text style={{ left: 170, top: 615, width: 940, height: 35, fontSize: 20, color: "var(--muted)", textAlign: "center" }}>Valores abrem a evidência no artigo. O pareamento organiza a comparação por campo.</Text>
-    </Slide>
-  );
+export function Slide16Interface(_:SlideProps){
+ return <Slide><Header title="Como conferir um valor extraído?" section="Solução final · interface" number={47}/>
+ <div style={{position:"absolute",left:65,top:155,width:825,height:470,overflow:"hidden",border:"1px solid #bfd0e4",borderRadius:10,boxShadow:"0 10px 30px #15355715"}}>
+ <img src="./assets/interface-resultado.png" alt="Tela real de resultados com campos numéricos clicáveis" style={{width:825,display:"block"}}/>
+ </div>
+ <div style={{position:"absolute",left:930,top:290,width:280,color:"#153557",fontSize:25,lineHeight:1.55}}>
+ Ao clicar em um valor, a interface mostra sua localização no artigo e o histórico das operações.
+ </div>
+ <Text style={{left:65,top:642,fontSize:13,color:"#526d88"}}>Tela de resultados do sistema · valores vinculados às evidências</Text>
+ </Slide>;
 }

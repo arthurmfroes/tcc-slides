@@ -1,26 +1,18 @@
-import { Header, Panel, Slide, Text } from "../components/SlidePrimitives";
+import { Header, Slide, Text } from "../components/SlidePrimitives";
 import type { SlideProps } from "../types";
-
-const steps = [
-  "19 artigos: associação manual entre sistema e catalogação.",
-  "226 pares: comparação de dez campos.",
-  "Cinco artigos: investigação qualitativa das diferenças.",
-  "Seis pesquisadores: uso do sistema em dois outros artigos.",
-];
-
-export function Slide17Evaluation(_: SlideProps) {
-  return (
-    <Slide>
-      <Header title="Três frentes de avaliação" number={27} section="Avaliação" />
-      {steps.map((step, index) => {
-        const top = [170, 285, 400, 515][index];
-        return <div key={step}>
-          <Panel tone={index === 3 ? "pale" : "orange"} style={{ left: 110, top, width: 56, height: 56, background: index === 3 ? "var(--green)" : "var(--orange)" }}>
-            <Text style={{ left: 0, top: 8, width: 56, height: 40, fontSize: 24, fontWeight: 700, color: "white", textAlign: "center" }}>{index + 1}</Text>
-          </Panel>
-          <Text style={{ left: 200, top: top + 2, width: 930, height: 78, fontSize: 23, lineHeight: 1.42, color: "var(--ink)" }}>{step}</Text>
-        </div>;
-      })}
-    </Slide>
-  );
+export function Slide17Evaluation(_:SlideProps){
+ const items=[
+ {value:"19",label:"artigos já catalogados",detail:"Sistema e planilha do LAMIC"},
+ {value:"226",label:"pares associados manualmente",detail:"Registros da mesma ocorrência"},
+ {value:"10",label:"campos comparados por par",detail:"Identificação, contexto e medidas"},
+ ];
+ return <Slide><Header title="Como comparamos com a catalogação do LAMIC?" section="Avaliação · comparação quantitativa" number={48}/>
+ {items.map((item,i)=><div key={item.value} style={{position:"absolute",left:70+i*410,top:235,width:330,color:"#153557"}}>
+ <strong style={{fontSize:86,color:"#174a8b",lineHeight:1.15}}>{item.value}</strong>
+ <div style={{height:3,background:i===1?"#f47721":"#c9d7e7",margin:"22px 0"}}/>
+ <div style={{fontSize:27,fontWeight:700,lineHeight:1.3}}>{item.label}</div>
+ <p style={{fontSize:19,lineHeight:1.5,color:"#526d88",marginTop:18}}>{item.detail}</p>
+ </div>)}
+ <Text style={{left:70,top:604,width:1130,fontSize:22,color:"#526d88"}}>Diferenças nos campos não impediam o pareamento.</Text>
+ </Slide>;
 }

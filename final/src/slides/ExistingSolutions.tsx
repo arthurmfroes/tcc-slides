@@ -1,3 +1,4 @@
+import { ChatMessage } from "../components/ChatMessage";
 import { Header, Slide } from "../components/SlidePrimitives";
 import "./existing-solutions.css";
 
@@ -30,14 +31,11 @@ export function ExistingSolutions() {
     <div className="chat-solutions-group">
       <h2>Extração via chat</h2>
       <div className="chat-demo" role="img" aria-label="Mensagem enviada ao chat com artigo em PDF e instruções para extrair campos, padronizar unidades e citar fontes; resposta em tabela">
-        <div className="chat-user-row"><div className="chat-user-message"><span className="chat-speaker">Pesquisador</span>
+        <ChatMessage side="user" speaker="Pesquisador" avatar="lamic">
           <div className="chat-attachment"><svg viewBox="0 0 32 38" aria-hidden="true"><path d="M4 2h16l8 8v26H4Z" fill="white" stroke="#9aafc8" strokeWidth="1.5"/><path d="M20 2v9h8" fill="#e8eff8" stroke="#9aafc8"/><path d="M9 17h14M9 22h14M9 27h10" stroke="#a9bdd3" strokeWidth="2"/></svg><span><strong>artigo.pdf</strong><small>PDF anexado</small></span></div>
           <p>Extraia os campos da catalogação.<br/>Padronize as unidades e cite as fontes.</p>
-        </div><div className="chat-avatar chat-lamic-avatar"><img src="./assets/platforms/lamic.png" alt="LAMIC"/></div></div>
-        <div className="chat-answer">
-          <div className="chat-avatar chat-robot-avatar" aria-label="Chatbot"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7v5M8 22H4m28 0h4"/><circle cx="20" cy="5" r="2"/><rect x="8" y="12" width="24" height="22" rx="6"/><circle cx="15" cy="21" r="2"/><circle cx="25" cy="21" r="2"/><path d="M15 28h10"/></svg></div>
-          <div className="chat-bot-message"><span className="chat-speaker">Assistente IA</span><strong>Dados extraídos</strong><table><thead><tr><th>Micotoxina</th><th>N</th><th>Positividade</th></tr></thead><tbody><tr><td>T-2</td><td>17</td><td>35,29%</td></tr></tbody></table></div>
-        </div>
+        </ChatMessage>
+        <ChatMessage side="assistant" speaker="Assistente IA" avatar="robot"><strong>Dados extraídos</strong><table><thead><tr><th>Micotoxina</th><th>N</th><th>Positividade</th></tr></thead><tbody><tr><td>T-2</td><td>17</td><td>35,29%</td></tr></tbody></table></ChatMessage>
       </div>
       <div className="chat-platforms">
         <div className="chat-platform"><img src="./assets/platforms/scispace.png" alt="Ícone do SciSpace"/><strong>SciSpace</strong></div>
