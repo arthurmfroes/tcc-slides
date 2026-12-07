@@ -8,10 +8,10 @@ import { slides } from "./slides";
 import { correspondenceData } from "./slides/Slide19FieldCorrespondence";
 
 describe("registro dos slides", () => {
-  it("mantém 64 componentes únicos e ordenados", () => {
-    expect(slides).toHaveLength(64);
-    expect(slides.map((slide) => slide.number)).toEqual(Array.from({ length: 64 }, (_, index) => index + 1));
-    expect(new Set(slides.map((slide) => slide.component)).size).toBe(64);
+  it("mantém 73 componentes únicos e ordenados", () => {
+    expect(slides).toHaveLength(73);
+    expect(slides.map((slide) => slide.number)).toEqual(Array.from({ length: 73 }, (_, index) => index + 1));
+    expect(new Set(slides.map((slide) => slide.component)).size).toBe(73);
   });
 
   it("preserva os títulos inicial e final", () => {
@@ -24,7 +24,7 @@ describe("registro dos slides", () => {
 describe("navegação", () => {
   it("interpreta, limita e gera hashes", () => {
     expect(parseSlideHash("#/slide/6")).toBe(6);
-    expect(parseSlideHash("#/slide/999")).toBe(64);
+    expect(parseSlideHash("#/slide/999")).toBe(73);
     expect(parseSlideHash("#qualquer-coisa")).toBe(1);
     expect(slideHash(19)).toBe("#/slide/19");
     expect(clampSlide(0)).toBe(1);

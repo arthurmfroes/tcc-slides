@@ -1,4 +1,5 @@
-import { CasesOverview, CaseNamibia, CaseRibeirao, CaseCoffee, CaseProvinces, CaseLuan, UserStudy, UserPerceptions, UserDifficulties, UserRework, EvaluationLimits, FinalContribution, FutureDirections } from "./slides/FinalEvaluation";
+import { qualitativeSteps } from "./slides/QualitativeWalkthrough";
+import { CasesOverview, UserStudy, UserPerceptions, UserDifficulties, UserRework, EvaluationLimits, FinalContribution, FutureDirections } from "./slides/FinalEvaluation";
 import { Slide22Closing } from "./slides/Slide22Closing";
 import { NormalizerOptions, NormalizerChoice, AuditorInspect, AuditorReturn, ReaderCorrection, ReaderUpdate, AuditorConfirm } from "./slides/AgentReviewCycle";
 import { AgentToolsOverview, AgentRecall, AgentToolResult, AgentEvidence, AgentTurnEnd, AgentContinue, AgentResolved } from "./slides/AgentToolsOverview";
@@ -72,17 +73,13 @@ export const slides: SlideDefinition[] = [
   { number: 49, title: "226 ocorrências encontradas nos dois conjuntos", component: Slide18Coverage },
   { number: 50, title: "Correspondência por campo", component: Slide19FieldCorrespondence },
   { number: 51, title: "Por que havia registros sem par?", component: CasesOverview },
-  { number: 52, title: "Cereais da Namíbia", component: CaseNamibia },
-  { number: 53, title: "Alimentos em Ribeirão Preto", component: CaseRibeirao },
-  { number: 54, title: "Café da Tunísia", component: CaseCoffee },
-  { number: 55, title: "Trigo por província", component: CaseProvinces },
-  { number: 56, title: "Trigo de 2021–2022", component: CaseLuan },
-  { number: 57, title: "Teste com pesquisadores do LAMIC", component: UserStudy },
-  { number: 58, title: "Percepções após o uso", component: UserPerceptions },
-  { number: 59, title: "Conclusão e dificuldades", component: UserDifficulties },
-  { number: 60, title: "Aproveitamento dos registros", component: UserRework },
-  { number: 61, title: "Limitações da avaliação", component: EvaluationLimits },
-  { number: 62, title: "Contribuição do trabalho", component: FinalContribution },
-  { number: 63, title: "Trabalhos futuros", component: FutureDirections },
-  { number: 64, title: "Obrigado", component: Slide22Closing },
+  ...qualitativeSteps.map((slide,index)=>({...slide,number:52+index})),
+  { number: 66, title: "Teste com pesquisadores do LAMIC", component: UserStudy },
+  { number: 67, title: "Percepções após o uso", component: UserPerceptions },
+  { number: 68, title: "Conclusão e dificuldades", component: UserDifficulties },
+  { number: 69, title: "Aproveitamento dos registros", component: UserRework },
+  { number: 70, title: "Limitações da avaliação", component: EvaluationLimits },
+  { number: 71, title: "Contribuição do trabalho", component: FinalContribution },
+  { number: 72, title: "Trabalhos futuros", component: FutureDirections },
+  { number: 73, title: "Obrigado", component: Slide22Closing },
 ];

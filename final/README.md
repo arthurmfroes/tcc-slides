@@ -20,13 +20,13 @@ Setas, espaço e Page Down avançam; Page Up retorna. Home vai à capa, End ao e
 - 6–12: catalogação no LAMIC, simulada no computador do pesquisador.
 - 13–15: soluções existentes, trabalhos relacionados e objetivo.
 - 16–27: primeiras tentativas e evolução do pipeline.
-- 28–32: solução final, preparação do documento e reconstrução de tabelas.
-- 33–46: leitor, normalizador e auditor em uma conversa contínua.
-- 47: interface de conferência.
-- 48–50: procedimento e resultados quantitativos.
-- 51–56: seleção e análise dos cinco casos.
-- 57–60: avaliação com pesquisadores.
-- 61–64: limitações, contribuição, trabalhos futuros e encerramento.
+- 28–32: preparação do documento e reconstrução de tabelas.
+- 33–46: leitor, normalizador e auditor em conversa contínua.
+- 47–50: interface e avaliação quantitativa.
+- 51: seleção dos casos qualitativos.
+- 52–65: cinco casos com fonte e comparação; interpretação em etapa adicional quando necessária.
+- 66–69: avaliação com pesquisadores.
+- 70–73: limitações, contribuição, trabalhos futuros e encerramento.
 
 Os avanços de câmera contam como telas. Os slides são apoio visual à fala, sem transcrever a redação do TCC.
 

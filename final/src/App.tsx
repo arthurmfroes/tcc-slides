@@ -1,3 +1,4 @@
+import { QualitativeWalkthrough, qualitativeSequence } from "./slides/QualitativeWalkthrough";
 import { AgentConversation } from "./slides/AgentConversation";
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -98,14 +99,14 @@ export function App() {
         <AnimatePresence initial={false} mode="sync">
           <m.div
             className="slide-layer"
-            key={current >= 7 && current <= 12 ? "researcher-desktop" : current >=16 && current<=27 ? "early-attempts" : current>=30&&current<=32 ? "table-preparation" : current>=33&&current<=46 ? "agent-conversation" : current}
+            key={current >= 7 && current <= 12 ? "researcher-desktop" : current >=16 && current<=27 ? "early-attempts" : current>=30&&current<=32 ? "table-preparation" : current>=33&&current<=46 ? "agent-conversation" : current>=52&&current<=65 ? "qualitative-"+qualitativeSequence[current-52].item : current}
             initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: prefersReducedMotion ? 1 : 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.28 }}
           >
             <SlideNumberContext.Provider value={current}>
-              {current >= 7 && current <= 12 ? <ResearcherDesktop step={current - 7} reducedMotion={prefersReducedMotion} onNext={() => goTo(current + 1)} /> : current >=16 && current<=27 ? <EarlyAttempts step={current-16} reducedMotion={prefersReducedMotion}/> : current>=30&&current<=32 ? <TablePreparation step={current-30} reducedMotion={prefersReducedMotion}/> : current>=33&&current<=46 ? <AgentConversation step={current-33} reducedMotion={prefersReducedMotion}/> : <SlideComponent previousIndex={previous - 1} reducedMotion={prefersReducedMotion} />}
+              {current >= 7 && current <= 12 ? <ResearcherDesktop step={current - 7} reducedMotion={prefersReducedMotion} onNext={() => goTo(current + 1)} /> : current >=16 && current<=27 ? <EarlyAttempts step={current-16} reducedMotion={prefersReducedMotion}/> : current>=30&&current<=32 ? <TablePreparation step={current-30} reducedMotion={prefersReducedMotion}/> : current>=33&&current<=46 ? <AgentConversation step={current-33} reducedMotion={prefersReducedMotion}/> : current>=52&&current<=65 ? <QualitativeWalkthrough item={qualitativeSequence[current-52].item} step={qualitativeSequence[current-52].step} reducedMotion={prefersReducedMotion}/> : <SlideComponent previousIndex={previous - 1} reducedMotion={prefersReducedMotion} />}
             </SlideNumberContext.Provider>
           </m.div>
         </AnimatePresence>
