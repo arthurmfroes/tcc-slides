@@ -5,6 +5,7 @@ import { Stage } from "./components/Stage";
 import { clampSlide, keyDelta, parseSlideHash, slideHash } from "./navigation";
 import { SlideNumberContext } from "./components/SlidePrimitives";
 import { researcherPlayback } from "./researcherPlayback";
+import { EarlyAttempts } from "./slides/EarlyAttempts";
 import { ResearcherDesktop } from "./slides/ResearcherDesktop";
 import { slides } from "./slides";
 
@@ -95,14 +96,14 @@ export function App() {
         <AnimatePresence initial={false} mode="sync">
           <m.div
             className="slide-layer"
-            key={current >= 7 && current <= 12 ? "researcher-desktop" : current}
+            key={current >= 7 && current <= 12 ? "researcher-desktop" : current >=16 && current<=27 ? "early-attempts" : current}
             initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: prefersReducedMotion ? 1 : 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.28 }}
           >
             <SlideNumberContext.Provider value={current}>
-              {current >= 7 && current <= 12 ? <ResearcherDesktop step={current - 7} reducedMotion={prefersReducedMotion} onNext={() => goTo(current + 1)} /> : <SlideComponent previousIndex={previous - 1} reducedMotion={prefersReducedMotion} />}
+              {current >= 7 && current <= 12 ? <ResearcherDesktop step={current - 7} reducedMotion={prefersReducedMotion} onNext={() => goTo(current + 1)} /> : current >=16 && current<=27 ? <EarlyAttempts step={current-16} reducedMotion={prefersReducedMotion}/> : <SlideComponent previousIndex={previous - 1} reducedMotion={prefersReducedMotion} />}
             </SlideNumberContext.Provider>
           </m.div>
         </AnimatePresence>

@@ -13,20 +13,18 @@ Confira a disponibilidade da porta antes de iniciar. A apresentação é estáti
 
 Setas, espaço e Page Down avançam; Page Up retorna. Home vai à capa, End ao encerramento e F abre tela cheia. Links diretos usam `#/slide/N`.
 
-## Sequência
+## Sequência publicada
 
 - 1: capa.
-- 2–5: abertura ilustrada, com revelação manual de ração, exposição animal, análise e publicação.
-- 6–13: LAMIC e exemplos de leitura do artigo.
-- 14–17: soluções existentes, metodologia, evolução e arquitetura.
-- 18–23: preparação do documento, tabelas e papéis dos agentes.
-- 24–31: percurso animado de uma ocorrência, com evidências e operações.
-- 32: interface.
-- 33–38: avaliação quantitativa e investigação qualitativa.
-- 39–41: teste com pesquisadores, percepções e limites.
-- 42–44: contribuição, trabalhos futuros e encerramento.
+- 2–5: micotoxinas, exposição animal, análise e publicação.
+- 6–12: catalogação no LAMIC e simulação do trabalho do pesquisador.
+- 13–14: soluções existentes e sistemas relacionados.
+- 15: objetivo do trabalho.
+- 16–23: leitura, seleção, extração e nova tentativa.
+- 24–26: deduplicação e síntese, com avanço manual.
+- 27: passagem do pipeline para agentes em sessões coordenadas.
 
-Os avanços de câmera contam como telas. Os slides são apoio visual à fala, sem transcrever a redação do TCC.
+A publicação termina no slide 27. Os slides posteriores permanecem no projeto local.
 
 ## Fontes dos resultados
 
